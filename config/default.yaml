@@ -1,0 +1,61 @@
+# Multiannotator Consensus Pipeline Configuration
+# ================================================
+
+# Data preparation settings
+data:
+  # Number of examples to generate in synthetic data mode
+  num_examples: 300
+  # Number of annotators
+  num_annotators: 5
+  # Number of classes
+  num_classes: 3
+  # Fraction of labels that are missing (NaN) per annotator
+  missing_label_fraction: 0.3
+  # Noise rate: probability that an annotator assigns the wrong label
+  annotator_noise_rate: 0.2
+  # Random seed for reproducibility
+  seed: 42
+
+# Classifier settings (for obtaining predicted probabilities)
+classifier:
+  # sklearn-compatible classifier to use
+  type: "LogisticRegression"
+  # Number of cross-validation folds for out-of-sample pred_probs
+  cv_n_folds: 5
+  # Additional classifier kwargs
+  kwargs:
+    max_iter: 500
+    random_state: 42
+
+# Consensus estimation settings
+consensus:
+  # Method for computing consensus labels: "best_quality" or "majority_vote"
+  consensus_method: "best_quality"
+  # Method for computing quality scores: "crowdlab" or "agreement"
+  quality_method: "crowdlab"
+  # Whether to calibrate model predicted probabilities
+  calibrate_probs: false
+  # Return per-annotation quality scores
+  return_detailed_quality: true
+  # Return per-annotator statistics
+  return_annotator_stats: true
+  # Return model/annotator weights
+  return_weights: true
+
+# Active learning settings
+active_learning:
+  # Whether to run active learning scoring
+  enabled: true
+  # Number of examples to recommend for re-labeling
+  num_to_relabel: 10
+
+# Output settings
+output:
+  # Directory to save results
+  output_dir: "results"
+  # Whether to save consensus labels to CSV
+  save_consensus: true
+  # Whether to save annotator stats to CSV
+  save_annotator_stats: true
+  # Whether to save active learning scores to CSV
+  save_active_learning_scores: true
